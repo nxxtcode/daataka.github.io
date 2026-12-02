@@ -13,8 +13,8 @@
 </head>
 <body style="font-family: 'Noto Sans JP', sans-serif;">
   <div class="fade-in-bottom">
-    <div class="video">
-      <video src="pexels_videos_1918465 (2160p)   - Compressed with FlexClip.mp4" autoplay loop muted playsinline></video>
+    <div class="video" aria-hidden="true">
+      <video src="pexels_videos_1918465 (2160p)   - Compressed with FlexClip.mp4" loop muted playsinline preload="none" tabindex="-1"></video>
     </div>
     <br><br><br><br>
     <h1 style="text-align: center; color: rgb(0, 0, 0);"><mark>だーたかとは</mark></h1>
@@ -31,5 +31,20 @@
     <br><br>
     <h6 style="text-align: right;"><mark>©だーたかのホームページ</mark></h6>
   </div>
+<script>
+(() => {
+  const startBackgroundVideo = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(".video video").forEach((video) => {
+      video.play().catch(() => {});
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startBackgroundVideo, { once: true });
+  } else {
+    startBackgroundVideo();
+  }
+})();
+</script>
 </body>
 </html>
